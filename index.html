@@ -268,31 +268,26 @@
           </label>
 
           <!-- QR Box -->
-         
-<!-- QR Box -->
-<div id="qrPaymentBox" class="hidden p-3 bg-sky-50 border border-sky-200 rounded-xl text-center">
+          <div id="qrPaymentBox" class="hidden p-3 bg-sky-50 border border-sky-200 rounded-xl text-center">
+            <div class="text-xs font-bold text-[#0a6699] mb-2">
+              Quét mã VietQR - CẦN THỦ VIỆT
+            </div>
 
-  <div class="text-xs font-bold text-[#0a6699] mb-2">
-    Quét mã VietQR - CẦN THỦ VIỆT
-  </div>
+            <div class="w-56 h-56 mx-auto bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-center">
+              <img
+                src="./image/qr-ngan-hang.jpg.jpg"
+                alt="Mã QR thanh toán Cần Thủ Việt - NGUYEN MANH MINH"
+                class="w-full h-full object-contain"
+                onerror="if (!this.dataset.triedSingleJpg) { this.dataset.triedSingleJpg = '1'; this.src = './image/qr-ngan-hang.jpg'; } else { this.outerHTML = '<div class=\'text-xs text-rose-600 font-medium px-2\'>Không tìm thấy file ảnh QR trong thư mục <code>image/</code>.</div>'; }"
+              />
+            </div>
 
-  <!-- Ảnh QR ngân hàng thật -->
-  <div class="w-56 h-56 mx-auto bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-center">
-    <img
-      src="image/qr-chuyen-khoan.jpg.jpg"
-      alt="Mã QR thanh toán Cần Thủ Việt"
-      class="w-full h-full object-contain"
-    />
-  </div>
-
-  <div class="text-[11px] text-slate-600 mt-2">
-    Chủ TK: <b>NGUYEN MANH MINH</b>
-    <br />
-    Nội dung chuyển khoản: <b>MUA DO CAU</b>
-  </div>
-
-</div>
-
+            <div class="text-[11px] text-slate-600 mt-2">
+              Chủ TK: <b>NGUYEN MANH MINH</b> • STK: <b>0829958026</b> (MB)
+              <br />
+              Nội dung chuyển khoản: <b>MUA DO CAU</b>
+            </div>
+          </div>
         </div>
 
         <button type="submit" class="w-full py-3 bg-[#0a84c6] hover:bg-[#086da3] text-white font-bold text-sm rounded-xl shadow transition mt-2">
