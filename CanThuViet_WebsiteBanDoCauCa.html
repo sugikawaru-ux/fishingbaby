@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CẦN THỦ VIỆT - Đồ Câu Chính Hãng & Phụ Kiện</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f4f7fa; color: #1e293b; }
+    .hero-waves {
+      background: linear-gradient(135deg, #0b3954 0%, #084c73 60%, #0d699b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" onclick="setCategory('ALL')" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-full bg-[#0a6699] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M16 3v12a4 4 0 0 1-8 0v-2" stroke-linecap="round"/>
+            <path d="M8 13l-2.5 2.5M8 13l2.5 2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="3" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl font-extrabold tracking-tight text-slate-900 leading-none">CẦN THỦ VIỆT</div>
+          <div class="text-[10.5px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5">Đồ câu chính hãng &amp; phụ kiện</div>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-xl order-3 md:order-2 w-full">
+        <div class="relative flex items-center">
+          <input id="searchInput" type="text" oninput="renderProducts()"
+            placeholder="Tìm cần câu carbon, máy câu lure, dây cước, phao đài..."
+            class="w-full pl-4 pr-11 py-2 text-sm bg-slate-50 border border-slate-300 rounded-full focus:outline-none focus:border-[#0a6699] focus:bg-white transition" />
+          <button onclick="renderProducts()" class="absolute right-1.5 w-8 h-8 rounded-full bg-[#0a6699] hover:bg-[#08537d] text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2.5 order-2 md:order-3">
+        <div id="userArea">
+          <button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-full hover:bg-slate-50 transition">
+            Đăng nhập
+          </button>
+        </div>
+        <button onclick="openContactModal()" class="px-4 py-2 text-sm font-semibold text-white bg-[#0a6699] hover:bg-[#08537d] rounded-full shadow-sm transition">
+          Tư vấn đồ câu Z
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-[#096598] text-white">
+      <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-1.5 text-xs sm:text-sm font-bold tracking-wide">
+        <button onclick="setCategory('ALL')" data-cat="ALL" class="nav-btn bg-[#0d82c4] px-4 py-2 rounded-lg whitespace-nowrap transition">TRANG CHỦ</button>
+        <button onclick="setCategory('CAN_CAU')" data-cat="CAN_CAU" class="nav-btn hover:bg-[#0d82c4]/70 px-4 py-2 rounded-lg whitespace-nowrap transition">CẦN CÂU</button>
+        <button onclick="setCategory('MAY_CAU')" data-cat="MAY_CAU" class="nav-btn hover:bg-[#0d82c4]/70 px-4 py-2 rounded-lg whitespace-nowrap transition">MÁY CÂU</button>
+        <button onclick="setCategory('MOI_PHU_KIEN')" data-cat="MOI_PHU_KIEN" class="nav-btn hover:bg-[#0d82c4]/70 px-4 py-2 rounded-lg whitespace-nowrap transition">MỒI &amp; PHỤ KIỆN</button>
+        <button onclick="openSizeGuideModal()" class="hover:bg-[#0d82c4]/70 px-4 py-2 rounded-lg whitespace-nowrap transition">BẢNG SIZE CẦN &amp; MÁY</button>
+        <button onclick="openContactModal()" class="hover:bg-[#0d82c4]/70 px-4 py-2 rounded-lg whitespace-nowrap transition">LIÊN HỆ</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- Hero Banner -->
+    <section id="heroBanner" class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-md mb-8 relative">
+      <div class="relative z-10 max-w-xl">
+        <span class="inline-block bg-[#0f7ab5] text-white text-[11px] font-bold px-3.5 py-1 rounded-full tracking-wider uppercase mb-4 shadow-sm">
+          CẦN THỦ VIỆT • MÙA CÂU 2026
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2.5 leading-tight">
+          CHINH PHỤC MỌI MẶT NƯỚC
+        </h1>
+        <p class="text-sky-100 text-sm sm:text-base mb-6">
+          Cần câu Carbon cao cấp • Máy câu đứng &amp; ngang • Mồi Lure chính hãng
+        </p>
+        <button onclick="document.getElementById('productSection').scrollIntoView({behavior:'smooth'})"
+          class="bg-[#ff6600] hover:bg-[#e65c00] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-lg shadow-md transition inline-flex items-center gap-2">
+          KHÁM PHÁ NGAY -&gt;
+        </button>
+      </div>
+
+      <!-- Decorative Vector Illustration -->
+      <svg class="hidden sm:block absolute right-6 bottom-2 w-80 h-44 opacity-95 pointer-events-none" viewBox="0 0 320 170" fill="none">
+        <path d="M0 135 Q 40 125, 80 135 T 160 135 T 240 135 T 320 135" stroke="#38bdf8" stroke-width="2" fill="none"/>
+        <path d="M0 148 Q 40 138, 80 148 T 160 148 T 240 148 T 320 148" stroke="#38bdf8" stroke-width="2" fill="none"/>
+        <path d="M0 160 Q 40 150, 80 160 T 160 160 T 240 160 T 320 160" stroke="#38bdf8" stroke-width="2" fill="none"/>
+        <rect x="65" y="102" width="46" height="24" rx="4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+        <rect x="75" y="92" width="26" height="10" rx="2" fill="#cbd5e1"/>
+        <path d="M55 114 C 55 136, 118 136, 118 114" stroke="#bae6fd" stroke-width="2" fill="none"/>
+        <line x1="150" y1="138" x2="295" y2="28" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="176" cy="118" r="11" fill="#64748b" stroke="#f8fafc" stroke-width="2.5"/>
+        <line x1="295" y1="28" x2="295" y2="85" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="295" cy="92" r="9" fill="#f97316"/>
+      </svg>
+    </section>
+
+    <!-- Product Grid Header -->
+    <section id="productSection">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+        <div>
+          <h2 id="sectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Dụng cụ câu cá nổi bật</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Cập nhật các mẫu cần câu, máy câu và phụ kiện được cần thủ lựa chọn nhiều nhất</p>
+        </div>
+        <div id="filterBadge" class="hidden text-xs font-semibold text-[#0a6699] bg-sky-100 px-3 py-1 rounded-full"></div>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 mt-14 py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="text-white font-extrabold text-base mb-2">CẦN THỦ VIỆT</div>
+        <p class="text-slate-400 text-xs leading-relaxed">Hệ thống cung cấp dụng cụ câu cá chuyên nghiệp: Cần câu tay, cần câu lure, máy câu đứng/ngang và phụ kiện chính hãng toàn quốc.</p>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2">Hỗ trợ khách hàng</div>
+        <ul class="space-y-1 text-xs text-slate-400">
+          <li>• Kiểm tra hàng trước khi thanh toán (COD)</li>
+          <li>• Bảo hành lóng cần chính hãng 12 tháng</li>
+          <li>• Tư vấn chọn size cần &amp; máy miễn phí</li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2">Liên hệ cửa hàng</div>
+        <p class="text-xs text-slate-400">Địa chỉ: Kiến An, Thành phố Hải Phòng</p>
+        <p class="text-xs text-slate-400 mt-1">Hotline / Zalo: 0912.345.678</p>
+        <p class="text-xs text-slate-400 mt-1">Email: nguyenmanhminh.cntt@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BUTTON -->
+  <button onclick="openCartModal()" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#0a6699] hover:bg-[#08537d] text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+      <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 7H6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span id="cartBadge" class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#ef4444] text-white text-xs font-extrabold flex items-center justify-center border-2 border-white">0</span>
+  </button>
+
+  <!-- MODAL 1: PRODUCT DETAIL & SIZE SELECTION -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-fadeIn">
+      <button onclick="closeModal('productModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AUTH (LOGIN & REGISTER) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-2 border-b border-slate-200 text-sm font-extrabold">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="py-3.5 text-[#0a6699] border-b-2 border-[#0a6699]">ĐĂNG NHẬP</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="py-3.5 text-slate-400 hover:text-slate-600">ĐĂNG KÝ</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+        <div>
+          <input id="loginIdentity" type="text" required placeholder="Tên đăng nhập hoặc Email"
+            class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#0a6699]" />
+        </div>
+        <div>
+          <input id="loginPassword" type="password" required placeholder="Mật khẩu"
+            class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#0a6699]" />
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <div class="text-slate-500">
+            Tài khoản mẫu:
+            <button type="button" onclick="fillDemo('admin')" class="text-[#0a6699] font-bold underline ml-1">Admin</button> |
+            <button type="button" onclick="fillDemo('user')" class="text-[#0a6699] font-bold underline">Khách hàng</button>
+          </div>
+          <button type="button" onclick="alert('Vui lòng liên hệ Admin hoặc kiểm tra Email khôi phục mật khẩu!')" class="text-[#0a6699] font-semibold hover:underline">Quên mật khẩu?</button>
+        </div>
+        <button type="submit" class="w-full py-3 bg-[#0a84c6] hover:bg-[#086da3] text-white font-bold text-sm rounded-xl shadow transition">
+          VÀO CỬA HÀNG
+        </button>
+        <button type="button" onclick="closeModal('authModal')" class="w-full text-center text-xs text-slate-500 hover:text-slate-700 pt-1">Quay lại</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="p-6 space-y-4 hidden">
+        <div>
+          <input id="regUsername" type="text" required placeholder="Tên người dùng mới (Cần thủ)"
+            class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#10b981]" />
+        </div>
+        <div>
+          <input id="regEmail" type="email" required placeholder="Địa chỉ Email"
+            class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#10b981]" />
+        </div>
+        <div>
+          <input id="regPassword" type="password" required placeholder="Mật khẩu"
+            class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#10b981]" />
+        </div>
+        <button type="submit" class="w-full py-3 bg-[#10b981] hover:bg-[#059669] text-white font-bold text-sm rounded-xl shadow transition">
+          TẠO TÀI KHOẢN
+        </button>
+        <button type="button" onclick="closeModal('authModal')" class="w-full text-center text-xs text-slate-500 hover:text-slate-700 pt-1">Quay lại</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CART -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
+      <h3 class="text-xl font-extrabold text-center text-[#0a6699] mb-4">Giỏ hàng đồ câu của bạn</h3>
+      <div id="cartItemsList" class="flex-1 overflow-y-auto custom-scrollbar space-y-3 pr-1"></div>
+      <div class="pt-4 mt-4 border-t border-slate-200">
+        <div class="text-center text-lg font-extrabold text-slate-900 mb-3">
+          Tổng cộng: <span id="cartTotalText">0đ</span>
+        </div>
+        <button onclick="proceedToCheckout()" class="w-full py-3 bg-[#10b981] hover:bg-[#059669] text-white font-bold text-sm rounded-xl shadow transition">
+          THANH TOÁN NGAY
+        </button>
+        <button onclick="closeModal('cartModal')" class="w-full text-center text-xs text-slate-500 hover:text-slate-700 mt-3">
+          Tiếp tục mua sắm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CHECKOUT -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <h3 class="text-xl font-extrabold text-center text-[#0a6699] mb-4">XÁC NHẬN ĐƠN HÀNG ĐỒ CÂU</h3>
+      <form onsubmit="submitOrder(event)" class="space-y-3">
+        <input id="orderName" type="text" required placeholder="Họ và tên người nhận"
+          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#0a6699]" />
+        <input id="orderPhone" type="tel" required placeholder="Số điện thoại liên hệ"
+          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#0a6699]" />
+        <input id="orderEmail" type="email" required placeholder="Địa chỉ Email"
+          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#0a6699]" />
+        <input id="orderAddress" type="text" required placeholder="Địa chỉ nhận hàng (Tỉnh/Thành phố, Quận/Huyện...)"
+          class="w-full px-3.5 py-2.5 text-sm border-2 border-[#0a84c6] rounded-xl focus:outline-none" />
+
+        <!-- Summary Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5">
+          <div class="font-bold text-slate-800">Chi tiết đơn hàng:</div>
+          <div id="checkoutSummaryItems" class="text-slate-600 space-y-1"></div>
+          <div class="pt-1.5 border-t border-slate-200 font-extrabold text-sm text-slate-900">
+            Tổng thanh toán: <span id="checkoutTotalText">0đ</span>
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-bold text-[#0a6699]">Phương thức thanh toán:</div>
+          <label class="flex items-center gap-2.5 p-3 border-2 border-[#0a84c6] rounded-xl cursor-pointer bg-sky-50/40" onclick="toggleQR(false)">
+            <input type="radio" name="paymentMethod" value="COD" checked class="accent-[#0a84c6]" />
+            <span class="text-xs font-bold text-slate-800">Thanh toán khi nhận hàng (COD)</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50" onclick="toggleQR(true)">
+            <input type="radio" name="paymentMethod" value="QR" class="accent-[#0a84c6]" />
+            <span class="text-xs font-semibold text-slate-700">Chuyển khoản qua mã QR</span>
+          </label>
+
+          <!-- QR Box -->
+          <div id="qrPaymentBox" class="hidden p-3 bg-sky-50 border border-sky-200 rounded-xl text-center">
+            <div class="text-xs font-bold text-[#0a6699] mb-2">Quét mã VietQR - CẦN THỦ VIỆT</div>
+            <div class="w-28 h-28 mx-auto bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-900">
+                <rect x="10" y="10" width="25" height="25"/><rect x="15" y="15" width="15" height="15" fill="white"/><rect x="18" y="18" width="9" height="9"/>
+                <rect x="65" y="10" width="25" height="25"/><rect x="70" y="15" width="15" height="15" fill="white"/><rect x="73" y="18" width="9" height="9"/>
+                <rect x="10" y="65" width="25" height="25"/><rect x="15" y="70" width="15" height="15" fill="white"/><rect x="18" y="73" width="9" height="9"/>
+                <rect x="42" y="15" width="8" height="8"/><rect x="45" y="30" width="12" height="12"/><rect x="65" y="45" width="10" height="10"/>
+                <rect x="42" y="55" width="15" height="15"/><rect x="70" y="70" width="18" height="18"/><rect x="48" y="78" width="10" height="10"/>
+              </svg>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-1.5">Chủ TK: <b>NGUYEN MANH MINH</b> • Nội dung: <b>MUA DO CAU</b></div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-[#0a84c6] hover:bg-[#086da3] text-white font-bold text-sm rounded-xl shadow transition mt-2">
+          XÁC NHẬN ĐẶT HÀNG
+        </button>
+        <button type="button" onclick="closeModal('checkoutModal'); openCartModal();" class="w-full text-center text-xs text-slate-500 hover:text-slate-700 pt-1">
+          Quay lại giỏ hàng
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADMIN DASHBOARD -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-center text-[#0a6699] mb-4">HỆ THỐNG QUẢN TRỊ ĐỒ CÂU</h2>
+
+      <!-- Admin Tabs -->
+      <div class="grid grid-cols-3 border-b border-slate-200 text-xs sm:text-sm font-extrabold mb-4">
+        <button onclick="switchAdminTab('products')" id="adminTabProducts" class="py-2.5 text-[#0a6699] border-b-2 border-[#0a6699]">SẢN PHẨM</button>
+        <button onclick="switchAdminTab('orders')" id="adminTabOrders" class="py-2.5 text-slate-400 hover:text-slate-700">ĐƠN HÀNG</button>
+        <button onclick="switchAdminTab('users')" id="adminTabUsers" class="py-2.5 text-slate-400 hover:text-slate-700">KHÁCH HÀNG</button>
+      </div>
+
+      <!-- Admin Body -->
+      <div class="flex-1 overflow-y-auto custom-scrollbar pr-1">
+        <!-- TAB 1: PRODUCTS -->
+        <div id="adminPaneProducts">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs text-slate-500 font-medium">Quản lý danh mục &amp; thông số dụng cụ câu cá</span>
+            <button onclick="openProductForm()" class="px-3.5 py-2 bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold rounded-lg shadow-xs transition">
+              + Thêm sản phẩm mới
+            </button>
+          </div>
+
+          <!-- Add/Edit Product Inline Form -->
+          <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4 space-y-3">
+            <div class="text-xs font-extrabold text-[#0a6699] uppercase" id="adminFormTitle">Thêm sản phẩm đồ câu mới</div>
+            <input type="hidden" id="editProductId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="prodNameInput" type="text" required placeholder="Tên sản phẩm (VD: Cần Câu Lure Carbon X5 2m1)"
+                class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white" />
+              <input id="prodPriceInput" type="number" required placeholder="Giá bán (VNĐ, VD: 1150000)"
+                class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white" />
+              <select id="prodCatInput" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+                <option value="CAN_CAU">Cần câu</option>
+                <option value="MAY_CAU">Máy câu</option>
+                <option value="MOI_PHU_KIEN">Mồi &amp; Phụ kiện</option>
+              </select>
+              <input id="prodSizesInput" type="text" required placeholder="Phân loại / Size (cách nhau dấu phẩy, VD: 2m1 - M, 2m4 - MH)"
+                class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white" />
+            </div>
+            <textarea id="prodDescInput" rows="2" placeholder="Mô tả thông số kỹ thuật (chất liệu carbon, tải tĩnh, vòng tua...)"
+              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeProductForm()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-200 rounded-lg">Hủy</button>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold text-white bg-[#0a6699] rounded-lg">Lưu sản phẩm</button>
+            </div>
+          </form>
+
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 w-16">Ảnh</th>
+                  <th class="py-2.5 px-3">Tên sản phẩm đồ câu cá</th>
+                  <th class="py-2.5 px-3">Giá bán</th>
+                  <th class="py-2.5 px-3 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTable" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: ORDERS & REVENUE -->
+        <div id="adminPaneOrders" class="hidden">
+          <div class="bg-[#dcfce7] border border-[#86efac] rounded-xl px-4 py-3 mb-4 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-[#166534]">DOANH THU ĐÃ XÁC NHẬN:</span>
+            <span id="adminRevenueText" class="text-base sm:text-lg font-extrabold text-[#15803d]">0đ</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3">Khách hàng</th>
+                  <th class="py-2.5 px-3">Ngày đặt</th>
+                  <th class="py-2.5 px-3">Chi tiết đơn hàng đồ câu</th>
+                  <th class="py-2.5 px-3">Tổng tiền</th>
+                  <th class="py-2.5 px-3">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTable" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: USERS -->
+        <div id="adminPaneUsers" class="hidden">
+          <div class="border border-slate-200 rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Tên đăng nhập</th>
+                  <th class="py-3 px-4">Email</th>
+                  <th class="py-3 px-4">Vai trò</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTable" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('adminModal')" class="w-full mt-4 py-2.5 bg-slate-500 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+        ĐÓNG QUẢN TRỊ
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CUSTOMER ORDER HISTORY -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <h3 class="text-lg font-extrabold text-center text-[#0a6699] mb-4">LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h3>
+      <div id="customerOrdersList" class="flex-1 overflow-y-auto custom-scrollbar space-y-3"></div>
+      <button onclick="closeModal('historyModal')" class="w-full mt-4 py-2.5 bg-slate-600 text-white font-bold text-xs rounded-xl">Đóng</button>
+    </div>
+  </div>
+
+  <!-- MODAL 7: SIZE GUIDE & CONTACT -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal('infoModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <div id="infoModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- INITIAL DATA MATCHING REPORT SCREENSHOTS ---
+    const defaultProducts = [
+      {
+        id: 'sp1',
+        name: 'Cần Câu Lure Carbon X5 2m1',
+        adminName: 'Cần Câu Lure Carbon X5 2m1 (M-MH)',
+        price: 1150000,
+        category: 'CAN_CAU',
+        bg: 'bg-[#e0f2fe]',
+        type: 'rod',
+        sizes: ['2m1 - Độ cứng M', '2m1 - Độ cứng MH', '2m4 - Độ cứng MH'],
+        desc: 'Phôi Carbon X5 xoắn chéo 2 lớp siêu nhẹ, khoen Fuji chống xoắn dây, tải mồi 7-28g, tải cá 6-10kg.'
+      },
+      {
+        id: 'sp2',
+        name: 'Máy Câu Đứng Daiwa Legalis 3000',
+        adminName: 'Máy Câu Đứng Daiwa Legalis LT 3000',
+        price: 1480000,
+        category: 'MAY_CAU',
+        bg: 'bg-[#fef3c7]',
+        type: 'reel',
+        sizes: ['Size 2000', 'Size 3000', 'Size 4000'],
+        desc: 'Công nghệ Light & Tough (LT) giảm trọng lượng, vòng tua 5.3:1, lực hãm Max Drag 10kg mượt mà.'
+      },
+      {
+        id: 'sp3',
+        name: 'Cần Câu Đài Shimano 4m5 5H',
+        adminName: 'Cần Câu Đài Shimano 4m5 Đọt 5H Tải 6kg',
+        price: 1890000,
+        category: 'CAN_CAU',
+        bg: 'bg-[#dcfce7]',
+        type: 'rod',
+        sizes: ['3m6 - 5H', '4m5 - 5H', '5m4 - 5H'],
+        desc: 'Cần câu đài chuyên săn chép, trắm; phân bổ lực 28i chuẩn xác, ngọn xoay 360 độ chống xoắn.'
+      },
+      {
+        id: 'sp4',
+        name: 'Máy Câu Ngang Shimano SLX 150',
+        adminName: 'Máy Câu Ngang Shimano SLX XT 150',
+        price: 2350000,
+        category: 'MAY_CAU',
+        bg: 'bg-[#e0e7ff]',
+        type: 'reel',
+        sizes: ['Tay trái (151)', 'Tay phải (150)'],
+        desc: 'Thân máy Hagane nhôm nguyên khối bền bỉ, hệ thống phanh từ VBS ném mồi chuẩn xác, chống rối.'
+      },
+      {
+        id: 'sp5',
+        name: 'Combo Mồi Lure 10 Con + Cước PE',
+        adminName: 'Combo Mồi Lure 10 Con + Cước PE',
+        price: 680000,
+        category: 'MOI_PHU_KIEN',
+        bg: 'bg-[#ffedd5]',
+        type: 'lure',
+        sizes: ['Bộ 10 mồi + PE 1.5', 'Bộ 10 mồi + PE 2.0'],
+        desc: 'Trọn bộ 10 mồi giả Minnow, Vib, Nhái hơi action nhạy cá lóc/chẽm kèm cuộn dây dù PE X8 100m.'
+      }
+    ];
+
+    const defaultOrders = [
+      {
+        id: 'DH001',
+        email: 'minhcanthu05@gmail.com',
+        customerName: 'Nguyễn Mạnh Minh',
+        phone: '0912345678',
+        address: 'Hải Phòng',
+        date: '05/12/2026',
+        itemsText: 'Cần Câu Lure Carbon 2m1 (M) x1; Máy Câu Đứng 3000 x1',
+        total: 2630000,
+        status: 'Đang chờ xác nhận'
+      },
+      {
+        id: 'DH002',
+        email: 'tranvanhai@gmail.com',
+        customerName: 'Trần Văn Hải',
+        phone: '0987654321',
+        address: 'Quảng Ninh',
+        date: '04/12/2026',
+        itemsText: 'Cần Câu Đài Shimano 4m5 (5H) x2',
+        total: 3780000,
+        status: 'Đã xác nhận'
+      },
+      {
+        id: 'DH003',
+        email: 'leminhduc.hn@gmail.com',
+        customerName: 'Lê Minh Đức',
+        phone: '0904112233',
+        address: 'Hà Nội',
+        date: '03/12/2026',
+        itemsText: 'Máy Câu Ngang Shimano SLX 150 x1; Mồi Lure x2',
+        total: 3710000,
+        status: 'Đã xác nhận'
+      },
+      {
+        id: 'DH004',
+        email: 'phamquangvinh@gmail.com',
+        customerName: 'Phạm Quang Vinh',
+        phone: '0936889900',
+        address: 'Hải Phòng',
+        date: '02/12/2026',
+        itemsText: 'Combo Cần Máy Câu Lục 4m2 + Dây Trục x1',
+        total: 8330000,
+        status: 'Đã xác nhận'
+      }
+    ];
+
+    const defaultUsers = [
+      { username: 'manhminh_admin', email: 'nguyenmanhminh.cntt@gmail.com', password: '123', role: 'Admin' },
+      { username: 'canthu_haiphong', email: 'minhcanthu05@gmail.com', password: '123', role: 'Khách hàng' },
+      { username: 'tranvanhai', email: 'tranvanhai@gmail.com', password: '123', role: 'Khách hàng' },
+      { username: 'leminhduc', email: 'leminhduc.hn@gmail.com', password: '123', role: 'Khách hàng' }
+    ];
+
+    // --- STATE ---
+    let products = JSON.parse(localStorage.getItem('ctv_products')) || defaultProducts;
+    let orders = JSON.parse(localStorage.getItem('ctv_orders')) || defaultOrders;
+    let users = JSON.parse(localStorage.getItem('ctv_users')) || defaultUsers;
+    let cart = JSON.parse(localStorage.getItem('ctv_cart')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('ctv_currentUser')) || null;
+    let activeCategory = 'ALL';
+
+    function saveState() {
+      localStorage.setItem('ctv_products', JSON.stringify(products));
+      localStorage.setItem('ctv_orders', JSON.stringify(orders));
+      localStorage.setItem('ctv_users', JSON.stringify(users));
+      localStorage.setItem('ctv_cart', JSON.stringify(cart));
+      localStorage.setItem('ctv_currentUser', JSON.stringify(currentUser));
+    }
+
+    function formatVND(num) {
+      return Number(num).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function getIllustrationSVG(type, small = false) {
+      const cls = small ? 'w-10 h-10' : 'w-28 h-28';
+      if (type === 'rod') {
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none">
+          <line x1="22" y1="98" x2="98" y2="22" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="18" y1="102" x2="36" y2="84" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="42" cy="78" r="8" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="98" y1="22" x2="98" y2="54" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="98" cy="58" r="6" fill="#f97316"/>
+        </svg>`;
+      }
+      if (type === 'reel') {
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none">
+          <rect x="44" y="36" width="32" height="10" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+          <rect x="36" y="46" width="48" height="26" rx="4" fill="#0284c7" stroke="#1e293b" stroke-width="2.5"/>
+          <path d="M30 58 C 30 82, 90 82, 90 58" stroke="#bae6fd" stroke-width="2.5" fill="none"/>
+          <line x1="84" y1="60" x2="98" y2="76" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="99" cy="77" r="4" fill="#f97316"/>
+        </svg>`;
+      }
+      return `<svg class="${cls}" viewBox="0 0 120 120" fill="none">
+        <path d="M32 60 C 46 38, 78 38, 92 60 C 78 82, 46 82, 32 60 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="32,60 18,46 18,74" fill="#0284c7" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="78" cy="55" r="3.5" fill="white"/><circle cx="79" cy="55" r="1.8" fill="#0f172a"/>
+        <path d="M74 72 L86 90 L76 92" stroke="#38bdf8" stroke-width="3" fill="#e0f2fe"/>
+      </svg>`;
+    }
+
+    // --- RENDER PRODUCTS ---
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-[#0d82c4]');
+          btn.classList.remove('hover:bg-[#0d82c4]/70');
+        } else {
+          btn.classList.remove('bg-[#0d82c4]');
+          btn.classList.add('hover:bg-[#0d82c4]/70');
+        }
+      });
+      const titles = {
+        ALL: 'Dụng cụ câu cá nổi bật',
+        CAN_CAU: 'Danh mục Cần câu chính hãng',
+        MAY_CAU: 'Danh mục Máy câu đứng & ngang',
+        MOI_PHU_KIEN: 'Mồi giả Lure & Phụ kiện đồ câu'
+      };
+      document.getElementById('sectionTitle').textContent = titles[cat] || titles.ALL;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('productGrid');
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const matchKey = p.name.toLowerCase().includes(keyword) || (p.desc && p.desc.toLowerCase().includes(keyword));
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
+          Không tìm thấy sản phẩm đồ câu phù hợp với từ khóa "<b>${keyword}</b>".
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+          <div>
+            <div class="${p.bg || 'bg-sky-100'} rounded-xl h-44 relative flex items-center justify-center mb-3.5 overflow-hidden">
+              <span class="absolute top-2.5 right-2.5 bg-[#0a7ab8] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md shadow-xs">
+                Chính hãng
+              </span>
+              <div class="group-hover:scale-105 transition duration-300">
+                ${getIllustrationSVG(p.type)}
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 min-h-[2.5rem]">${p.name}</h3>
+          </div>
+          <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-100">
+            <span class="font-extrabold text-[#0a6699] text-sm sm:text-base">${formatVND(p.price)}</span>
+            <button onclick="openProductDetail('${p.id}')" class="bg-[#1e293b] hover:bg-[#0a6699] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+              Xem chi tiết
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- PRODUCT DETAIL MODAL ---
+    function openProductDetail(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const sizeOptions = (p.sizes || ['Tiêu chuẩn']).map((s, idx) => `
+        <label class="cursor-pointer">
+          <input type="radio" name="selectedSize" value="${s}" ${idx === 0 ? 'checked' : ''} class="peer hidden" />
+          <span class="inline-block px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg peer-checked:border-[#0a6699] peer-checked:bg-sky-50 peer-checked:text-[#0a6699] transition">
+            ${s}
+          </span>
+        </label>
+      `).join('');
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="${p.bg || 'bg-sky-100'} rounded-xl h-48 flex items-center justify-center mb-4">
+          ${getIllustrationSVG(p.type)}
+        </div>
+        <span class="inline-block bg-sky-100 text-[#0a6699] text-[11px] font-bold px-2.5 py-0.5 rounded mb-1">Chính hãng 100%</span>
+        <h3 class="text-lg font-extrabold text-slate-900">${p.name}</h3>
+        <div class="text-xl font-extrabold text-[#0a6699] my-2">${formatVND(p.price)}</div>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">${p.desc || 'Dụng cụ câu cá chất lượng cao dành cho cần thủ chuyên nghiệp.'}</p>
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-700 mb-2">Chọn phân loại / Kích cỡ:</div>
+          <div class="flex flex-wrap gap-2">${sizeOptions}</div>
+        </div>
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-xs font-bold text-slate-700">Số lượng:</span>
+          <input id="detailQty" type="number" value="1" min="1" max="50" class="w-20 px-3 py-1.5 text-sm font-bold border border-slate-300 rounded-lg text-center" />
+        </div>
+        <button onclick="addToCart('${p.id}')" class="w-full py-3 bg-[#0a84c6] hover:bg-[#086da3] text-white font-bold text-sm rounded-xl shadow transition">
+          + THÊM VÀO GIỎ HÀNG
+        </button>
+      `;
+      openModal('productModal');
+    }
+
+    // --- CART LOGIC ---
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      const sizeEl = document.querySelector('input[name="selectedSize"]:checked');
+      const size = sizeEl ? sizeEl.value : (p.sizes?.[0] || 'Tiêu chuẩn');
+      const qty = Math.max(1, parseInt(document.getElementById('detailQty')?.value || '1', 10));
+
+      const existing = cart.find(c => c.productId === id && c.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ productId: id, name: p.name, size, price: p.price, qty });
+      }
+      saveState();
+      updateCartBadge();
+      closeModal('productModal');
+      openCartModal();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+    }
+
+    function openCartModal() {
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-sm text-slate-400">Giỏ hàng đồ câu của bạn đang trống.</div>`;
+        document.getElementById('cartTotalText').textContent = '0đ';
+      } else {
+        let total = 0;
+        list.innerHTML = cart.map((item, idx) => {
+          total += item.price * item.qty;
+          return `
+            <div class="border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-slate-900">${item.name}</div>
+                <div class="text-xs text-slate-500 mt-0.5">Phân loại: ${item.size} | ${formatVND(item.price)}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">-</button>
+                <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">+</button>
+                <button onclick="removeCartItem(${idx})" class="ml-1 text-red-500 hover:text-red-700 p-1" title="Xóa">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('cartTotalText').textContent = formatVND(total);
+      }
+      openModal('cartModal');
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveState();
+      updateCartBadge();
+      openCartModal();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveState();
+      updateCartBadge();
+      openCartModal();
+    }
+
+    // --- CHECKOUT ---
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert('Giỏ hàng đang trống. Vui lòng chọn sản phẩm đồ câu trước khi thanh toán!');
+        return;
+      }
+      if (!currentUser) {
+        closeModal('cartModal');
+        alert('Vui lòng đăng nhập tài khoản để tiến hành đặt hàng!');
+        openAuthModal('login');
+        return;
+      }
+      closeModal('cartModal');
+      document.getElementById('orderName').value = currentUser.username === 'manhminh_admin' ? 'Nguyễn Mạnh Minh' : currentUser.username;
+      document.getElementById('orderEmail').value = currentUser.email;
+      document.getElementById('orderPhone').value = '0912345678';
+      document.getElementById('orderAddress').value = 'Hải Phòng';
+
+      let total = 0;
+      document.getElementById('checkoutSummaryItems').innerHTML = cart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `<div>- ${item.name} (${item.size}) x${item.qty}: <b>${formatVND(sub)}</b></div>`;
+      }).join('');
+      document.getElementById('checkoutTotalText').textContent = formatVND(total);
+      openModal('checkoutModal');
+    }
+
+    function toggleQR(show) {
+      document.getElementById('qrPaymentBox').classList.toggle('hidden', !show);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const itemsText = cart.map(i => `${i.name} (${i.size}) x${i.qty}`).join('; ');
+      const today = new Date();
+      const dateStr = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+
+      const newOrder = {
+        id: 'DH' + String(orders.length + 1).padStart(3, '0'),
+        email: document.getElementById('orderEmail').value.trim(),
+        customerName: document.getElementById('orderName').value.trim(),
+        phone: document.getElementById('orderPhone').value.trim(),
+        address: document.getElementById('orderAddress').value.trim(),
+        date: dateStr,
+        itemsText,
+        total,
+        status: 'Đang chờ xác nhận'
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveState();
+      updateCartBadge();
+      closeModal('checkoutModal');
+      alert(`Đặt hàng thành công! Mã đơn hàng của bạn là ${newOrder.id}. Trạng thái: Đang chờ xác nhận.`);
+    }
+
+    // --- AUTH ---
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      openModal('authModal');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').className = isLogin
+        ? 'py-3.5 text-[#0a6699] border-b-2 border-[#0a6699]'
+        : 'py-3.5 text-slate-400 hover:text-slate-600';
+      document.getElementById('tabRegister').className = !isLogin
+        ? 'py-3.5 text-[#0a6699] border-b-2 border-[#0a6699]'
+        : 'py-3.5 text-slate-400 hover:text-slate-600';
+    }
+
+    function fillDemo(role) {
+      if (role === 'admin') {
+        document.getElementById('loginIdentity').value = 'manhminh_admin';
+        document.getElementById('loginPassword').value = '123';
+      } else {
+        document.getElementById('loginIdentity').value = 'canthu_haiphong';
+        document.getElementById('loginPassword').value = '123';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentity').value.trim().toLowerCase();
+      const pw = document.getElementById('loginPassword').value;
+      const found = users.find(u => (u.username.toLowerCase() === id || u.email.toLowerCase() === id) && u.password === pw);
+      if (!found) {
+        alert('Tên đăng nhập/Email hoặc mật khẩu không chính xác!');
+        return;
+      }
+      currentUser = found;
+      saveState();
+      renderUserHeader();
+      closeModal('authModal');
+      if (found.role === 'Admin') {
+        openAdminModal();
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (users.some(u => u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === email.toLowerCase())) {
+        alert('Tên đăng nhập hoặc Email đã tồn tại!');
+        return;
+      }
+      const newUser = { username, email, password, role: 'Khách hàng' };
+      users.push(newUser);
+      currentUser = newUser;
+      saveState();
+      renderUserHeader();
+      closeModal('authModal');
+      alert('Tạo tài khoản cần thủ thành công!');
+    }
+
+    function logout() {
+      currentUser = null;
+      saveState();
+      renderUserHeader();
+    }
+
+    function renderUserHeader() {
+      const area = document.getElementById('userArea');
+      if (!currentUser) {
+        area.innerHTML = `<button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-full hover:bg-slate-50 transition">Đăng nhập</button>`;
+        return;
+      }
+      const adminBtn = currentUser.role === 'Admin'
+        ? `<button onclick="openAdminModal()" class="px-3 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white rounded-full transition">Quản trị Admin</button>`
+        : `<button onclick="openHistoryModal()" class="px-3 py-1.5 text-xs font-bold bg-sky-100 hover:bg-sky-200 text-[#0a6699] rounded-full transition">Đơn của tôi</button>`;
+      area.innerHTML = `
+        <div class="flex items-center gap-2">
+          ${adminBtn}
+          <span class="hidden sm:inline text-xs font-bold text-slate-700">${currentUser.username}</span>
+          <button onclick="logout()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 border border-slate-300 rounded-full hover:bg-slate-100">Đăng xuất</button>
+        </div>
+      `;
+    }
+
+    // --- ADMIN DASHBOARD ---
+    function openAdminModal() {
+      switchAdminTab('products');
+      openModal('adminModal');
+    }
+
+    function switchAdminTab(tab) {
+      ['products', 'orders', 'users'].forEach(t => {
+        document.getElementById('adminPane' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        btn.className = t === tab
+          ? 'py-2.5 text-[#0a6699] border-b-2 border-[#0a6699]'
+          : 'py-2.5 text-slate-400 hover:text-slate-700';
+      });
+      if (tab === 'products') renderAdminProducts();
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'users') renderAdminUsers();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('adminProductsTable').innerHTML = products.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3">
+            <div class="w-11 h-11 rounded-lg bg-sky-100 flex items-center justify-center">${getIllustrationSVG(p.type, true)}</div>
+          </td>
+          <td class="py-2.5 px-3 font-bold text-slate-800">${p.adminName || p.name}</td>
+          <td class="py-2.5 px-3 font-extrabold text-slate-900">${formatVND(p.price)}</td>
+          <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+            <button onclick="openProductForm('${p.id}')" class="px-3 py-1 bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold rounded-md">Sửa</button>
+            <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1 bg-[#ef4444] hover:bg-[#dc2626] text-white text-xs font-bold rounded-md">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openProductForm(id = '') {
+      const form = document.getElementById('adminProductForm');
+      form.classList.remove('hidden');
+      if (id) {
+        const p = products.find(x => x.id === id);
+        document.getElementById('adminFormTitle').textContent = 'Cập nhật thông tin sản phẩm';
+        document.getElementById('editProductId').value = p.id;
+        document.getElementById('prodNameInput').value = p.name;
+        document.getElementById('prodPriceInput').value = p.price;
+        document.getElementById('prodCatInput').value = p.category;
+        document.getElementById('prodSizesInput').value = (p.sizes || []).join(', ');
+        document.getElementById('prodDescInput').value = p.desc || '';
+      } else {
+        document.getElementById('adminFormTitle').textContent = 'Thêm sản phẩm đồ câu mới';
+        document.getElementById('editProductId').value = '';
+        form.reset();
+      }
+    }
+
+    function closeProductForm() {
+      document.getElementById('adminProductForm').classList.add('hidden');
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodNameInput').value.trim();
+      const price = parseInt(document.getElementById('prodPriceInput').value, 10);
+      const category = document.getElementById('prodCatInput').value;
+      const sizes = document.getElementById('prodSizesInput').value.split(',').map(s => s.trim()).filter(Boolean);
+      const desc = document.getElementById('prodDescInput').value.trim();
+      const type = category === 'CAN_CAU' ? 'rod' : (category === 'MAY_CAU' ? 'reel' : 'lure');
+
+      if (id) {
+        const idx = products.findIndex(x => x.id === id);
+        products[idx] = { ...products[idx], name, adminName: name, price, category, type, sizes, desc };
+      } else {
+        products.push({
+          id: 'sp' + Date.now(),
+          name,
+          adminName: name,
+          price,
+          category,
+          type,
+          bg: 'bg-sky-100',
+          sizes: sizes.length ? sizes : ['Tiêu chuẩn'],
+          desc
+        });
+      }
+      saveState();
+      closeProductForm();
+      renderAdminProducts();
+      renderProducts();
+    }
+
+    function deleteAdminProduct(id) {
+      if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi hệ thống?')) return;
+      products = products.filter(p => p.id !== id);
+      saveState();
+      renderAdminProducts();
+      renderProducts();
+    }
+
+    function renderAdminOrders() {
+      const confirmedRevenue = orders
+        .filter(o => o.status === 'Đã xác nhận')
+        .reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('adminRevenueText').textContent = formatVND(confirmedRevenue);
+
+      document.getElementById('adminOrdersTable').innerHTML = orders.map((o, idx) => {
+        const isConfirmed = o.status === 'Đã xác nhận';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 font-bold text-slate-900">${o.email}</td>
+            <td class="py-3 px-3 text-slate-500">${o.date}</td>
+            <td class="py-3 px-3 text-slate-700">${o.itemsText}</td>
+            <td class="py-3 px-3 font-extrabold text-slate-900 whitespace-nowrap">${formatVND(o.total)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              ${isConfirmed
+                ? `<div class="text-[11px] font-bold text-[#16a34a] mb-1">Đã xác nhận</div>
+                   <span class="inline-block px-2.5 py-0.5 bg-slate-200 text-slate-600 text-[11px] font-semibold rounded">Xong</span>`
+                : `<div class="text-[11px] font-bold text-[#ea580c] mb-1">Đang chờ xác nhận</div>
+                   <button onclick="confirmOrder(${idx})" class="px-2.5 py-1 bg-[#10b981] hover:bg-[#059669] text-white text-[11px] font-bold rounded shadow-xs">Xác nhận</button>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function confirmOrder(idx) {
+      orders[idx].status = 'Đã xác nhận';
+      saveState();
+      renderAdminOrders();
+    }
+
+    function renderAdminUsers() {
+      document.getElementById('adminUsersTable').innerHTML = users.map(u => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-bold text-slate-900">${u.username}</td>
+          <td class="py-3 px-4 text-slate-600">${u.email}</td>
+          <td class="py-3 px-4 font-bold ${u.role === 'Admin' ? 'text-[#0a84c6]' : 'text-slate-700'}">${u.role}</td>
+        </tr>
+      `).join('');
+    }
+
+    // --- CUSTOMER HISTORY & INFO MODALS ---
+    function openHistoryModal() {
+      const myOrders = orders.filter(o => o.email.toLowerCase() === currentUser.email.toLowerCase());
+      const box = document.getElementById('customerOrdersList');
+      if (myOrders.length === 0) {
+        box.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Bạn chưa có đơn hàng nào.</div>`;
+      } else {
+        box.innerHTML = myOrders.map(o => `
+          <div class="border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-[#0a6699]">Mã đơn: ${o.id} (${o.date})</span>
+              <span class="${o.status === 'Đã xác nhận' ? 'text-green-600' : 'text-orange-600'}">${o.status}</span>
+            </div>
+            <div class="text-slate-700">${o.itemsText}</div>
+            <div class="font-extrabold text-slate-900 pt-1">Tổng tiền: ${formatVND(o.total)}</div>
+          </div>
+        `).join('');
+      }
+      openModal('historyModal');
+    }
+
+    function openSizeGuideModal() {
+      document.getElementById('infoModalContent').innerHTML = `
+        <h3 class="text-lg font-extrabold text-[#0a6699] mb-3">BẢNG CHỌN SIZE CẦN &amp; MÁY CÂU CHUẨN</h3>
+        <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
+          <thead class="bg-slate-100 font-bold text-slate-700">
+            <tr><th class="p-2 border">Bộ môn câu</th><th class="p-2 border">Độ dài / Độ cứng cần</th><th class="p-2 border">Size máy &amp; Dây gợi ý</th></tr>
+          </thead>
+          <tbody class="text-slate-600">
+            <tr><td class="p-2 border font-semibold">Câu Lure cá lóc/chẽm</td><td class="p-2 border">1m98 - 2m4 (Đọt M / MH)</td><td class="p-2 border">Máy 2500 - 3000 • Dù PE 1.5 - 2.0</td></tr>
+            <tr><td class="p-2 border font-semibold">Câu Đài (Rô, Chép)</td><td class="p-2 border">3m6 - 5m4 (Độ cứng 4H - 5H)</td><td class="p-2 border">Trục 2.0 - 3.0 • Thẻo 1.2 - 1.5</td></tr>
+            <tr><td class="p-2 border font-semibold">Câu Lục / Đánh xa bờ</td><td class="p-2 border">4m2 - 4m5 (Độ cứng BX / CX)</td><td class="p-2 border">Máy 5000 - 6000 • Cước 3.5 - 4.5</td></tr>
+          </tbody>
+        </table>
+      `;
+      openModal('infoModal');
+    }
+
+    function openContactModal() {
+      document.getElementById('infoModalContent').innerHTML = `
+        <h3 class="text-lg font-extrabold text-[#0a6699] mb-2">LIÊN HỆ &amp; TƯ VẤN ĐỒ CÂU</h3>
+        <p class="text-xs text-slate-500 mb-4">Đội ngũ kỹ thuật CẦN THỦ VIỆT sẵn sàng tư vấn phối bộ cần - máy phù hợp nhất cho bạn.</p>
+        <form onsubmit="event.preventDefault(); alert('Đã gửi yêu cầu tư vấn! Chúng tôi sẽ liên hệ lại qua SĐT/Zalo của bạn.'); closeModal('infoModal');" class="space-y-3">
+          <input type="text" required placeholder="Họ tên cần thủ" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
+          <input type="tel" required placeholder="Số điện thoại / Zalo" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
+          <textarea rows="3" required placeholder="Nhu cầu tư vấn (VD: Tư vấn combo câu lure cá lóc tầm giá 2 triệu...)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea>
+          <button type="submit" class="w-full py-2.5 bg-[#0a6699] text-white font-bold text-xs rounded-lg">GỬI YÊU CẦU TƯ VẤN</button>
+        </form>
+      `;
+      openModal('infoModal');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // --- INIT ---
+    renderUserHeader();
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
